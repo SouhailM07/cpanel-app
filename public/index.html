@@ -1,31 +1,25 @@
 <!doctype html>
 <html>
   <head>
-    <title>Login</title>
+    <meta http-equiv="refresh" content="0; url=protected/" />
+    <title>Redirecting to Secure Area...</title>
+    <style>
+      body {
+        background-color: #0d0d0d;
+        color: #ffffff;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+    </style>
   </head>
   <body>
-    <h2>Login Required</h2>
-
-    <button onclick="login()">Login</button>
-
+    <p>Redirecting to secure area...</p>
     <script>
-      function login() {
-        const username = prompt("Username:");
-        const password = prompt("Password:");
-
-        // Hardcoded credentials (ONLY option without backend)
-        if (username === "admin" && password === "1234") {
-          // Set cookie for Apache
-          document.cookie = "auth=ok123; path=/";
-
-          alert("Access granted ✅");
-
-          // Redirect to protected area
-          window.location.href = "protected/";
-        } else {
-          alert("Wrong credentials ❌");
-        }
-      }
+      window.location.replace("protected/");
     </script>
   </body>
 </html>
