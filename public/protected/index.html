@@ -171,11 +171,9 @@
   <header>
     <div class="logo">AdexCloud Store</div>
     <nav>
-      <!-- NO sign in or register links per requirements, only explicit logout -->
-      <a href="http://logout:logout@localhost/my-app-1/public/protected/" style="color: #ef4444;">Logout</a>
-      <a href="#">Home</a>
-      <a href="#products">Products</a>
-      <a href="#" id="cart-count">Cart (0)</a>
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Products</a>
+      <a href="cart.html" id="cart-count">Cart (0)</a>
     </nav>
   </header>
 
@@ -237,15 +235,35 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      let cartItems = 0;
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
       const cartLink = document.getElementById("cart-count");
+      
+      function updateCartDisplay() {
+        const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+        cartLink.textContent = `Cart (${count})`;
+      }
+      
+      updateCartDisplay();
+      
       const addButtons = document.querySelectorAll(".add-to-cart-btn");
 
       addButtons.forEach(button => {
-        button.addEventListener("click", () => {
-          // Increment cart count
-          cartItems++;
-          cartLink.textContent = `Cart (${cartItems})`;
+        button.addEventListener("click", (e) => {
+          // Add to cart logic
+          const card = e.target.closest(".product-card");
+          const title = card.querySelector(".product-title").textContent;
+          const priceText = card.querySelector(".price").childNodes[0].textContent; // e.g "$199"
+          const price = parseInt(priceText.replace('$', '').trim(), 10);
+          
+          const existingItem = cart.find(item => item.title === title);
+          if (existingItem) {
+            existingItem.quantity += 1;
+          } else {
+            cart.push({ title, price, quantity: 1 });
+          }
+          
+          localStorage.setItem('cart', JSON.stringify(cart));
+          updateCartDisplay();
 
           // Visual feedback on the button
           const originalText = button.textContent;
